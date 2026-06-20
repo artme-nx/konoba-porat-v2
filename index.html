@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Konoba Porat — Vodice</title>
+<meta name="description" content="Konoba Porat — obiteljska dalmatinska konoba uz more u Vodicama, s pogledom na otok Prvić. Svježa riba na gradele, plodovi mora i specijaliteti s rijeke Krke i Prokljanskog jezera.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🫒</text></svg>">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg-parchment:#F5F1E8;
+  --terra:#B5784A;
+  --charcoal:#2C2C2C;
+  --olive:#5B6B3A;
+  --sage:#A3B18A;
+  --stone:#8C7F72;
+  --parchment-deep:#EAE3D3;
+  --parchment-dark:#E0D7C2;
+
+  --font-display:'Cormorant Garamond', Georgia, serif;
+  --font-body:'Source Serif 4', Georgia, serif;
+  --font-ui:'DM Sans', system-ui, sans-serif;
+
+  --maxw:1280px;
+  --ease:cubic-bezier(0.22,1,0.36,1);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg-parchment);
+  color:var(--charcoal);
+  font-family:var(--font-body);
+  font-size:18px;
+  line-height:1.75;
+  font-weight:400;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:400;line-height:1.05;letter-spacing:0.005em}
+
+/* ---------- GRAIN / NOISE OVERLAY ---------- */
+.grain{
+  position:fixed;inset:0;z-index:9998;pointer-events:none;
+  opacity:0.045;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- LAYOUT HELPERS ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(22px,5vw,64px)}
+.eyebrow{
+  font-family:var(--font-ui);text-transform:uppercase;
+  font-size:11px;letter-spacing:0.24em;color:var(--terra);
+  font-weight:500;margin-bottom:1.4rem;display:block;
+}
+.section{padding:clamp(72px,11vw,150px) 0;position:relative}
+.section--alt{background:var(--parchment-deep)}
+.lead{font-size:clamp(20px,2.4vw,26px);line-height:1.6;color:var(--charcoal)}
+.muted{color:var(--stone)}
+
+/* ---------- OLIVE BRANCH DIVIDER ---------- */
+.divider{display:flex;align-items:center;justify-content:center;padding:clamp(30px,6vw,60px) 0}
+.divider svg{width:min(340px,72vw);height:auto;color:var(--olive);opacity:.55}
+
+/* ---------- HEADER ---------- */
+.header{
+  position:fixed;top:0;left:0;width:100%;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:clamp(16px,2.2vw,26px) clamp(22px,5vw,64px);
+  transition:background .5s var(--ease), padding .5s var(--ease), box-shadow .5s var(--ease);
+}
+.header.scrolled{
+  background:rgba(245,241,232,.92);
+  backdrop-filter:blur(10px);
+  box-shadow:0 1px 0 rgba(140,127,114,.18);
+  padding-top:clamp(12px,1.6vw,16px);padding-bottom:clamp(12px,1.6vw,16px);
+}
+.logo{display:flex;align-items:center;gap:.6rem;font-family:var(--font-display);font-size:25px;letter-spacing:.02em;color:var(--charcoal)}
+.logo svg{width:26px;height:26px;color:var(--olive);flex:none}
+.logo b{font-weight:500}
+.logo span{display:block;font-family:var(--font-ui);font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:var(--terra);margin-top:2px}
+.nav{display:flex;align-items:center;gap:clamp(20px,2.6vw,40px)}
+.nav a{font-family:var(--font-ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--charcoal);transition:color .3s;position:relative}
+.nav a::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:1px;background:var(--terra);transition:width .35s var(--ease)}
+.nav a:hover{color:var(--terra)}
+.nav a:hover::after{width:100%}
+.btn{
+  font-family:var(--font-ui);font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+  background:var(--terra);color:var(--bg-parchment);
+  padding:.85em 1.7em;border-radius:2px;border:1px solid var(--terra);
+  transition:background .35s var(--ease),color .35s var(--ease);cursor:pointer;display:inline-block;
+}
+.btn:hover{background:transparent;color:var(--terra)}
+.btn--ghost{background:transparent;color:var(--charcoal);border-color:var(--stone)}
+.btn--ghost:hover{background:var(--charcoal);color:var(--bg-parchment);border-color:var(--charcoal)}
+
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;z-index:1100}
+.burger span{display:block;width:26px;height:2px;background:var(--charcoal);transition:transform .4s var(--ease),opacity .3s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* fullscreen menu */
+.menu-overlay{
+  position:fixed;inset:0;z-index:1050;background:var(--bg-parchment);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6rem;
+  opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility .5s;
+}
+.menu-overlay.open{opacity:1;visibility:visible}
+.menu-overlay a{font-family:var(--font-display);font-size:clamp(34px,9vw,58px);color:var(--charcoal);transition:color .3s}
+.menu-overlay a:hover{color:var(--terra)}
+.menu-overlay .menu-tag{font-family:var(--font-display);font-style:italic;font-size:20px;color:var(--terra);margin-top:1.4rem}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero-img{position:absolute;inset:0;z-index:0;overflow:hidden}
+.hero-img img{width:100%;height:120%;object-fit:cover;will-change:transform;
+  filter:sepia(.18) contrast(1.06) saturate(.9) brightness(.96)}
+.hero-img::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(28,24,20,.72) 0%,rgba(28,24,20,.25) 42%,rgba(28,24,20,.1) 100%)}
+.hero-content{position:relative;z-index:2;width:100%;padding-bottom:clamp(56px,9vw,110px)}
+.hero-content .eyebrow{color:#E8C9A6}
+.hero h1{color:var(--bg-parchment);font-size:clamp(48px,9.5vw,118px);font-weight:400;max-width:14ch;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.hero h1 em{font-style:italic;color:#EBD3B4}
+.hero-tag{font-family:var(--font-display);font-style:italic;font-size:clamp(20px,3vw,32px);color:#F0E6D6;margin-top:1.4rem;max-width:30ch}
+.hero-meta{display:flex;flex-wrap:wrap;gap:1.2rem 2.4rem;margin-top:2.4rem;font-family:var(--font-ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#E4D9C7}
+.hero-meta span{display:flex;align-items:center;gap:.5rem}
+.hero-meta span::before{content:"";width:5px;height:5px;background:var(--terra);border-radius:50%}
+.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;color:#E4D9C7;font-family:var(--font-ui);font-size:10px;letter-spacing:.3em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:.7rem}
+.scroll-cue .line{width:1px;height:42px;background:linear-gradient(var(--terra),transparent);animation:cue 2.4s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- STORY (Naša priča) ---------- */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,100px);align-items:center}
+.story-text h2{font-size:clamp(38px,5.5vw,72px);margin-bottom:1.8rem}
+.story-text h2 em{font-style:italic;color:var(--terra)}
+.story-text p{margin-bottom:1.3rem;max-width:46ch}
+.pull{font-family:var(--font-display);font-style:italic;font-size:clamp(24px,3.4vw,38px);line-height:1.3;color:var(--olive);border-left:2px solid var(--terra);padding-left:1.4rem;margin:2.2rem 0}
+.story-photos{position:relative}
+.story-photos img{filter:sepia(.2) contrast(1.08) saturate(.85);border-radius:2px;box-shadow:0 24px 60px -28px rgba(44,44,44,.5)}
+.story-photos .ph1{width:78%;aspect-ratio:4/5;object-fit:cover}
+.story-photos .ph2{position:absolute;right:0;bottom:-7%;width:48%;aspect-ratio:1;object-fit:cover;border:7px solid var(--bg-parchment)}
+
+/* ---------- TIMELINE ---------- */
+.timeline-head{text-align:center;max-width:680px;margin:0 auto clamp(48px,7vw,80px)}
+.timeline-head h2{font-size:clamp(38px,5.5vw,68px);margin-bottom:1rem}
+.timeline{position:relative;max-width:920px;margin:0 auto}
+.timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(var(--sage),var(--terra),var(--sage));transform:translateX(-50%)}
+.milestone{position:relative;width:50%;padding:0 clamp(28px,4vw,56px);margin-bottom:clamp(44px,6vw,72px)}
+.milestone:nth-child(odd){left:0;text-align:right}
+.milestone:nth-child(even){left:50%}
+.milestone .dot{position:absolute;top:8px;width:13px;height:13px;border-radius:50%;background:var(--terra);border:3px solid var(--bg-parchment);box-shadow:0 0 0 1px var(--terra)}
+.milestone:nth-child(odd) .dot{right:-6.5px}
+.milestone:nth-child(even) .dot{left:-6.5px}
+.milestone .yr{font-family:var(--font-display);font-style:italic;font-size:clamp(30px,4vw,46px);color:var(--terra);line-height:1;display:block;margin-bottom:.5rem}
+.milestone h3{font-size:23px;margin-bottom:.5rem}
+.milestone p{font-size:16px;color:var(--stone);max-width:38ch;margin-left:auto}
+.milestone:nth-child(even) p{margin-left:0}
+
+/* ---------- SIGNATURE SPACE (terasa) ---------- */
+.signature{position:relative;min-height:84vh;display:flex;align-items:center;overflow:hidden}
+.signature-bg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.signature-bg img{width:100%;height:120%;object-fit:cover;filter:sepia(.22) contrast(1.06) saturate(.85);will-change:transform}
+.signature-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(44,40,34,.78),rgba(44,40,34,.32) 60%,transparent)}
+.signature-card{position:relative;z-index:2;max-width:560px;color:var(--bg-parchment)}
+.signature-card .eyebrow{color:#E8C9A6}
+.signature-card h2{font-size:clamp(38px,5.5vw,66px);margin-bottom:1.4rem}
+.signature-card h2 em{font-style:italic}
+.signature-card p{color:#EDE3D2;margin-bottom:1rem;max-width:44ch}
+
+/* ---------- GASTRONOMIJA ---------- */
+.gastro-intro{max-width:720px;margin-bottom:clamp(44px,6vw,72px)}
+.gastro-intro h2{font-size:clamp(38px,5.5vw,68px);margin-bottom:1.4rem}
+.gastro-intro h2 em{font-style:italic;color:var(--terra)}
+.gastro-cols{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(28px,4vw,56px) clamp(40px,6vw,90px)}
+.dish{border-top:1px solid var(--parchment-dark);padding-top:1.4rem}
+.section--alt .dish{border-top-color:var(--stone);border-top-color:rgba(140,127,114,.3)}
+.dish h3{font-size:25px;margin-bottom:.4rem;display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.dish h3 .note{font-family:var(--font-ui);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--terra);white-space:nowrap}
+.dish p{font-size:16px;color:var(--stone)}
+
+/* specijaliteti subsection */
+.specials{margin-top:clamp(64px,9vw,110px);background:var(--charcoal);color:var(--bg-parchment);border-radius:3px;overflow:hidden;
+  display:grid;grid-template-columns:1.05fr .95fr}
+.specials-img{position:relative;overflow:hidden;min-height:340px}
+.specials-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.24) contrast(1.07) saturate(.8)}
+.specials-body{padding:clamp(36px,5vw,68px)}
+.specials-body .eyebrow{color:#E8C9A6}
+.specials-body h3{font-size:clamp(30px,4vw,48px);color:var(--bg-parchment);margin-bottom:1rem}
+.specials-body h3 em{font-style:italic;color:var(--sage)}
+.specials-body>p{color:#D8CDBB;max-width:46ch;margin-bottom:2rem;font-size:17px}
+.special-list{list-style:none;display:grid;gap:1.1rem}
+.special-list li{border-bottom:1px solid rgba(245,241,232,.14);padding-bottom:1.1rem}
+.special-list b{font-family:var(--font-display);font-size:24px;font-weight:500;color:#EBD3B4;font-style:italic;display:block}
+.special-list span{font-size:15px;color:#C9BEAC;line-height:1.55}
+
+/* ---------- MORE I MREŽE ---------- */
+.nets-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(40px,7vw,90px);align-items:center}
+.nets-text h2{font-size:clamp(38px,5.5vw,68px);margin-bottom:1.6rem}
+.nets-text h2 em{font-style:italic;color:var(--terra)}
+.nets-text p{margin-bottom:1.2rem;max-width:48ch}
+.nets-photos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.nets-photos img{filter:sepia(.2) contrast(1.08) saturate(.85);border-radius:2px;width:100%;aspect-ratio:3/4;object-fit:cover}
+.nets-photos img:first-child{margin-top:36px}
+
+/* ---------- GALLERY ---------- */
+.gallery-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:clamp(34px,5vw,56px)}
+.gallery-head h2{font-size:clamp(36px,5vw,64px)}
+.gallery-head h2 em{font-style:italic;color:var(--terra)}
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.gallery figure{position:relative;overflow:hidden;border-radius:2px}
+.gallery img{width:100%;height:100%;object-fit:cover;filter:sepia(.2) contrast(1.08) saturate(.85);transition:transform 1.1s var(--ease),filter .6s}
+.gallery figure:hover img{transform:scale(1.05);filter:sepia(.08) contrast(1.05) saturate(1)}
+.gallery figcaption{position:absolute;left:0;bottom:0;right:0;padding:1rem 1.1rem;color:#fff;
+  font-family:var(--font-display);font-style:italic;font-size:18px;
+  background:linear-gradient(transparent,rgba(28,24,20,.7));
+  opacity:0;transform:translateY(8px);transition:opacity .45s,transform .45s}
+.gallery figure:hover figcaption{opacity:1;transform:translateY(0)}
+.g1{grid-column:span 7;aspect-ratio:16/11}
+.g2{grid-column:span 5;aspect-ratio:4/5}
+.g3{grid-column:span 5;aspect-ratio:1}
+.g4{grid-column:span 4;aspect-ratio:3/4}
+.g5{grid-column:span 3;aspect-ratio:3/4}
+
+/* ---------- FOOTER ---------- */
+.footer{background:var(--charcoal);color:var(--bg-parchment);padding:clamp(64px,9vw,110px) 0 0}
+.footer .welcome{text-align:center;max-width:680px;margin:0 auto clamp(50px,7vw,80px)}
+.footer .welcome svg{width:200px;color:var(--sage);opacity:.6;margin:0 auto 1.6rem}
+.footer .welcome h2{font-size:clamp(34px,5vw,60px);font-style:italic;color:#EBD3B4;margin-bottom:1rem}
+.footer .welcome p{color:#C9BEAC;max-width:42ch;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:clamp(30px,5vw,60px);padding-bottom:clamp(44px,6vw,70px);border-bottom:1px solid rgba(245,241,232,.14)}
+.footer-grid h4{font-family:var(--font-ui);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--terra);margin-bottom:1.2rem;font-weight:500}
+.footer-grid p,.footer-grid a{color:#D8CDBB;font-size:16px;line-height:1.9}
+.footer-grid a:hover{color:#EBD3B4}
+.footer .fname{font-family:var(--font-display);font-size:30px;color:#EBD3B4;margin-bottom:.4rem}
+.footer .fname span{display:block;font-family:var(--font-ui);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--terra);margin-top:4px}
+.map-frame{margin-top:clamp(40px,6vw,64px);border-radius:3px;overflow:hidden;filter:sepia(.15) contrast(1.02);line-height:0}
+.map-frame iframe{width:100%;height:360px;border:0;filter:grayscale(.3)}
+.footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:1.8rem 0;font-family:var(--font-ui);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--stone)}
+
+/* ---------- STICKY MOBILE BAR ---------- */
+.sticky-bar{position:fixed;left:0;right:0;bottom:0;z-index:990;display:none;
+  background:rgba(245,241,232,.96);backdrop-filter:blur(10px);
+  box-shadow:0 -1px 0 rgba(140,127,114,.25);padding:.7rem clamp(16px,4vw,24px);
+  gap:.7rem;align-items:center;justify-content:space-between}
+.sticky-bar .sb-txt{font-family:var(--font-display);font-style:italic;font-size:18px;color:var(--charcoal)}
+.sticky-bar .btn{flex:none}
+
+/* ---------- REVEAL ---------- */
+.reveal{opacity:0;transform:translateY(26px)}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:920px){
+  body{font-size:17px}
+  .nav{display:none}
+  .header .btn{display:none}
+  .burger{display:flex}
+  .story-grid,.nets-grid{grid-template-columns:1fr;gap:48px}
+  .nets-photos img:first-child{margin-top:0}
+  .story-photos{max-width:480px;margin:0 auto}
+  .specials{grid-template-columns:1fr}
+  .specials-img{min-height:280px}
+  .gastro-cols{grid-template-columns:1fr;gap:24px}
+  .footer-grid{grid-template-columns:1fr;gap:38px}
+  .timeline::before{left:14px}
+  .milestone{width:100%;left:0!important;text-align:left!important;padding-left:40px;padding-right:0}
+  .milestone .dot{left:8px!important;right:auto!important}
+  .milestone p{margin-left:0!important}
+  .sticky-bar{display:flex}
+  body{padding-bottom:64px}
+  .gallery{grid-template-columns:repeat(6,1fr)}
+  .g1{grid-column:span 6}.g2{grid-column:span 6}.g3{grid-column:span 3}.g4{grid-column:span 3}.g5{grid-column:span 6;aspect-ratio:16/9}
+}
+@media (max-width:560px){
+  .hero h1{font-size:clamp(40px,12vw,64px)}
+  .gallery{grid-template-columns:1fr}
+  .gallery [class^="g"]{grid-column:span 1!important;aspect-ratio:4/3}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ===== HEADER ===== -->
+<header class="header" id="header">
+  <a href="#" class="logo" aria-label="Konoba Porat — početna">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">
+      <path d="M12 21c0-5 0-9 0-13"/>
+      <path d="M12 8c-2.4-.2-4-1.6-4.4-3.4 1.9-.2 3.6.8 4.4 2.6"/>
+      <path d="M12 12c2.4-.2 4-1.6 4.4-3.4-1.9-.2-3.6.8-4.4 2.6"/>
+      <path d="M12 16c-2.2-.2-3.6-1.4-4-3 1.7-.2 3.3.7 4 2.4"/>
+      <ellipse cx="12" cy="19.4" rx="1.5" ry="2.1" fill="currentColor" stroke="none" opacity=".8"/>
+    </svg>
+    <span><b>Konoba Porat</b><span>Vodice · uz more</span></span>
+  </a>
+  <nav class="nav" aria-label="Glavna navigacija">
+    <a href="#prica">Naša priča</a>
+    <a href="#nasljedje">Naslijeđe</a>
+    <a href="#gastronomija">Gastronomija</a>
+    <a href="#more">More i mreže</a>
+    <a href="#galerija">Galerija</a>
+    <a href="#kontakt">Kontakt</a>
+  </nav>
+  <a href="tel:+38522442290" class="btn">Rezerviraj</a>
+  <button class="burger" id="burger" aria-label="Otvori izbornik" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ===== FULLSCREEN MENU ===== -->
+<div class="menu-overlay" id="menu">
+  <a href="#prica">Naša priča</a>
+  <a href="#nasljedje">Naslijeđe</a>
+  <a href="#gastronomija">Gastronomija</a>
+  <a href="#more">More i mreže</a>
+  <a href="#galerija">Galerija</a>
+  <a href="#kontakt">Kontakt</a>
+  <span class="menu-tag">S našeg mora, na vaš stol.</span>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-img">
+    <img src="https://loremflickr.com/1920/1280/dalmatia,sea,coast?lock=11" alt="Zlatni sat nad morem u Vodicama, pogled prema otoku Prviću">
+  </div>
+  <div class="hero-content wrap">
+    <span class="eyebrow">Vodice · od 1. lipnja do 1. listopada</span>
+    <h1>Od male konobe <em>do restorana</em> uz more.</h1>
+    <p class="hero-tag">S našeg mora, na vaš stol. Obiteljska dalmatinska tradicija s pogledom na otok Prvić.</p>
+    <div class="hero-meta">
+      <span>Matice hrvatske 14, Vodice</span>
+      <span>Pogled na Prvić</span>
+      <span>Svježa riba na gradele</span>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Listajte</span><span class="line"></span></div>
+</section>
+
+<!-- ===== NAŠA PRIČA ===== -->
+<section class="section" id="prica">
+  <div class="wrap story-grid">
+    <div class="story-text reveal">
+      <span class="eyebrow">Naša priča</span>
+      <h2>Počelo je s <em>jednim stolom</em> uz vodičku rivu.</h2>
+      <p>Konoba Porat nastala je onako kako su nastajale sve prave dalmatinske konobe — skromno, iz ljubavi prema moru i prema gostu. Mali prostor, nekoliko stolova, riba ulovljena tog jutra i vino iz obiteljskog podruma.</p>
+      <p>Iz godine u godinu, iz sezone u sezonu, ta mala konoba prerasla je u restoran uz more. Ono što se nije mijenjalo jest obitelj za pultom, recepti prenošeni s koljena na koljeno i poštovanje prema sastojku.</p>
+      <blockquote class="pull">„Riba iz mora, ulje s maslina, sve ostalo je strpljenje i obitelj."</blockquote>
+      <p>Danas, kao i prvog dana, dočekujemo vas s pršutom, domaćim sirom i mirisom svježe ribe s gradela — uz pogled koji se ne mijenja: otok Prvić na pučini.</p>
+    </div>
+    <div class="story-photos reveal">
+      <img class="ph1" loading="lazy" src="https://loremflickr.com/900/1120/tavern,rustic,croatia?lock=22" alt="Unutrašnjost obiteljske konobe s kamenim zidovima">
+      <img class="ph2" loading="lazy" src="https://loremflickr.com/700/700/olive,oil,bread?lock=23" alt="Dalmatinski pršut, domaći sir i maslinovo ulje">
+    </div>
+  </div>
+</section>
+
+<!-- olive branch divider -->
+<div class="divider" aria-hidden="true">
+  <svg viewBox="0 0 340 40" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+    <path d="M2 20 H150"/>
+    <path d="M190 20 H338"/>
+    <g stroke-width="1.2">
+      <path d="M170 8c0 7-3 11-3 11s-3-4-3-11 3-8 3-8 3 1 3 8z" fill="currentColor" fill-opacity=".25"/>
+      <path d="M170 32c0-7-3-11-3-11s-3 4-3 11 3 8 3 8 3-1 3-8z" fill="currentColor" fill-opacity=".25"/>
+      <path d="M158 14c-6 1-9 4-9 4s4 2 9 1 6-4 6-4-2-2-6-1z" fill="currentColor" fill-opacity=".25"/>
+      <path d="M182 26c6-1 9-4 9-4s-4-2-9-1-6 4-6 4 2 2 6 1z" fill="currentColor" fill-opacity=".25"/>
+      <circle cx="170" cy="20" r="2.4" fill="currentColor"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ===== TIMELINE / NASLIJEĐE ===== -->
+<section class="section section--alt" id="nasljedje">
+  <div class="wrap">
+    <div class="timeline-head reveal">
+      <span class="eyebrow">Naslijeđe</span>
+      <h2>Kako je rasla naša konoba</h2>
+      <p class="muted">Tri naraštaja, jedna obala i pogled koji ostaje isti.</p>
+    </div>
+    <div class="timeline">
+      <div class="milestone reveal">
+        <span class="dot"></span>
+        <span class="yr">Počeci</span>
+        <h3>Mala konoba uz rivu</h3>
+        <p>Skroman prostor s nekoliko stolova, domaće vino i riba ulovljena istoga jutra. Početak obiteljske priče u Vodicama.</p>
+      </div>
+      <div class="milestone reveal">
+        <span class="dot"></span>
+        <span class="yr">Rast</span>
+        <h3>Od konobe do restorana</h3>
+        <p>Glas o svježoj ribi i gostoljubivosti širio se obalom. Konoba se proširila, ali duša i recepti ostali su isti.</p>
+      </div>
+      <div class="milestone reveal">
+        <span class="dot"></span>
+        <span class="yr">Terasa</span>
+        <h3>Stolovi okrenuti pučini</h3>
+        <p>Uredili smo terasu uz more, s pogledom na otok Prvić — mjesto gdje se objed pretvara u zalazak sunca.</p>
+      </div>
+      <div class="milestone reveal">
+        <span class="dot"></span>
+        <span class="yr">Krka</span>
+        <h3>Ulov s rijeke i jezera</h3>
+        <p>Uz morsku ribu, na stol stižu specijaliteti Prokljanskog jezera i rijeke Krke — sipice, lignjice, golac, bižota i škriljun.</p>
+      </div>
+      <div class="milestone reveal">
+        <span class="dot"></span>
+        <span class="yr">Danas</span>
+        <h3>Ista obitelj, isti pogled</h3>
+        <p>Otvoreni od 1. lipnja do 1. listopada, dočekujemo vas onako kako se dočekuje u dalmatinskoj kući — kao svoje.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SIGNATURE SPACE / TERASA ===== -->
+<section class="signature" id="terasa">
+  <div class="signature-bg">
+    <img loading="lazy" src="https://loremflickr.com/1800/1100/sea,terrace,sunset,croatia?lock=31" alt="Terasa Konobe Porat uz more pri zalasku sunca">
+  </div>
+  <div class="wrap">
+    <div class="signature-card reveal">
+      <span class="eyebrow">Potpisni prostor</span>
+      <h2>Terasa uz more, <em>pogled na Prvić</em>.</h2>
+      <p>Naša terasa počinje ondje gdje prestaje kopno. Stolovi su okrenuti prema pučini, a između vas i otoka Prvića stoji samo more — mirno ujutro, zlatno u suton.</p>
+      <p>Ovdje se ne žuri. Objed traje koliko traje razgovor, a vjetar s mora donosi miris soli, ružmarina i ribe s gradela. To je dalmatinski ritam koji ne možete kupiti — možete ga samo doživjeti.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GASTRONOMIJA ===== -->
+<section class="section" id="gastronomija">
+  <div class="wrap">
+    <div class="gastro-intro reveal">
+      <span class="eyebrow">Gastronomija</span>
+      <h2>Od barke <em>do gradela</em>.</h2>
+      <p class="lead muted">Kuhinja koja počinje na moru i u maslinjaku. Dalmatinski pršut, domaći sir, maslinovo ulje i riba koja na tanjur stiže najkraćim mogućim putem.</p>
+    </div>
+
+    <div class="gastro-cols">
+      <div class="dish reveal"><h3>Dalmatinski pršut <span class="note">predjelo</span></h3><p>Sušen na buri, narezan tanko, poslužen s domaćim sirom i maslinama.</p></div>
+      <div class="dish reveal"><h3>Domaći sir i maslinovo ulje <span class="note">s našeg kraja</span></h3><p>Sir lokalne proizvodnje i ekstra djevičansko maslinovo ulje s dalmatinskih maslinika.</p></div>
+      <div class="dish reveal"><h3>Srdele i inćuni <span class="note">plava riba</span></h3><p>Srdele s gradela i marinirani inćuni — esencija jadranske kuhinje, jednostavno i pošteno.</p></div>
+      <div class="dish reveal"><h3>Svježa riba na gradele <span class="note">dnevni ulov</span></h3><p>Ribu biramo prema dnevnom ulovu, pripremamo na gradelama uz ulje, ružmarin i limun.</p></div>
+      <div class="dish reveal"><h3>Plodovi mora <span class="note">iz Jadrana</span></h3><p>Školjke, rakovi i ono najsvježije što more toga dana ponudi.</p></div>
+      <div class="dish reveal"><h3>Odabrano meso <span class="note">za one s kopna</span></h3><p>Za goste koji više vole kopno — pomno odabrano meso pripremljeno na gradelama.</p></div>
+    </div>
+
+    <!-- Specijaliteti s Krke i Prokljanskog jezera -->
+    <div class="specials reveal">
+      <div class="specials-img">
+        <img loading="lazy" src="https://loremflickr.com/900/900/krka,river,fishing,boat?lock=41" alt="Ribarstvo na rijeci Krki i Prokljanskom jezeru">
+      </div>
+      <div class="specials-body">
+        <span class="eyebrow">Specijaliteti Prokljanskog jezera i rijeke Krke</span>
+        <h3>Okusi koje <em>nećete naći</em> drugdje.</h3>
+        <p>Ondje gdje se rijeka Krka spaja s morem, u bocatim vodama Prokljanskog jezera, rađaju se ribe i plodovi po kojima je naš kraj poznat. Ovo su naši najponosniji zalogaji.</p>
+        <ul class="special-list">
+          <li><b>Sipice</b><span>Mlade sipe iz jezera, nježne i slatkaste, pripremljene jednostavno da im se okus ne izgubi.</span></li>
+          <li><b>Lignjice</b><span>Sitne lignje s gradela ili lagano pohane — hrskave izvana, mekane iznutra.</span></li>
+          <li><b>Golac</b><span>Cijenjena riječna riba ovoga kraja, specijalitet koji traži znanje i strpljenje u pripremi.</span></li>
+          <li><b>Bižota (jegulja)</b><span>Jegulja iz Prokljanskog jezera, tradicionalno pripremljena — bogata i intenzivna.</span></li>
+          <li><b>Škriljun</b><span>Lokalni delikates rijeke Krke, rijetkost koju nudimo onima koji traže pravu autohtonost.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- olive branch divider -->
+<div class="divider" aria-hidden="true">
+  <svg viewBox="0 0 340 40" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+    <path d="M2 20 H150"/>
+    <path d="M190 20 H338"/>
+    <g stroke-width="1.2">
+      <path d="M170 8c0 7-3 11-3 11s-3-4-3-11 3-8 3-8 3 1 3 8z" fill="currentColor" fill-opacity=".25"/>
+      <path d="M170 32c0-7-3-11-3-11s-3 4-3 11 3 8 3 8 3-1 3-8z" fill="currentColor" fill-opacity=".25"/>
+      <path d="M158 14c-6 1-9 4-9 4s4 2 9 1 6-4 6-4-2-2-6-1z" fill="currentColor" fill-opacity=".25"/>
+      <path d="M182 26c6-1 9-4 9-4s-4-2-9-1-6 4-6 4 2 2 6 1z" fill="currentColor" fill-opacity=".25"/>
+      <circle cx="170" cy="20" r="2.4" fill="currentColor"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ===== MORE I MREŽE ===== -->
+<section class="section" id="more">
+  <div class="wrap nets-grid">
+    <div class="nets-text reveal">
+      <span class="eyebrow">More i mreže</span>
+      <h2>Naš ulov, <em>naši ribari</em>.</h2>
+      <p>Svaki dobar tanjur počinje na moru, prije zore. Surađujemo s lokalnim ribarima koji poznaju svaku uvalu, svaku struju i svako vrijeme — i koji nam donose ono najbolje što su mreže toga jutra ulovile.</p>
+      <p>Zato meni nije uklesan u kamen. Ovisi o moru, o vjetru i o ulovu. Ono što vam poslužimo danas, jučer je još plivalo Jadranom ili vodama Prokljanskog jezera.</p>
+      <p class="muted">To je razlog zašto kažemo: od barke do gradela, najkraćim mogućim putem.</p>
+    </div>
+    <div class="nets-photos reveal">
+      <img loading="lazy" src="https://loremflickr.com/700/930/fishing,boat,nets?lock=51" alt="Ribarska barka i mreže u vodičkoj luci">
+      <img loading="lazy" src="https://loremflickr.com/700/930/grilled,fish,seafood?lock=52" alt="Svježa riba na gradelama">
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section class="section section--alt" id="galerija">
+  <div class="wrap">
+    <div class="gallery-head reveal">
+      <h2>Galerija <em>naše konobe</em></h2>
+      <p class="muted">Pergament, kamen, more i dim s gradela.</p>
+    </div>
+    <div class="gallery">
+      <figure class="g1 reveal"><img loading="lazy" src="https://loremflickr.com/1100/760/dalmatia,sea,coast?lock=61" alt="Pogled s terase na more i otok Prvić"><figcaption>Pogled na Prvić</figcaption></figure>
+      <figure class="g2 reveal"><img loading="lazy" src="https://loremflickr.com/700/880/grilled,fish?lock=62" alt="Svježa riba na gradele"><figcaption>Riba s gradela</figcaption></figure>
+      <figure class="g3 reveal"><img loading="lazy" src="https://loremflickr.com/700/700/olive,oil?lock=63" alt="Maslinovo ulje i kruh"><figcaption>Maslinovo ulje</figcaption></figure>
+      <figure class="g4 reveal"><img loading="lazy" src="https://loremflickr.com/700/930/tavern,rustic?lock=64" alt="Rustikalni detalj konobe"><figcaption>Stari kamen</figcaption></figure>
+      <figure class="g5 reveal"><img loading="lazy" src="https://loremflickr.com/600/800/fishing,boat?lock=65" alt="Ribarska barka u luci"><figcaption>Od barke do gradela</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" id="kontakt">
+  <div class="wrap">
+    <div class="welcome reveal">
+      <svg viewBox="0 0 200 30" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 15 H80"/><path d="M120 15 H196"/>
+        <path d="M100 6c0 5-2 8-2 8s-2-3-2-8 2-6 2-6 2 1 2 6z" fill="currentColor" fill-opacity=".3"/>
+        <path d="M100 24c0-5-2-8-2-8s-2 3-2 8 2 6 2 6 2-1 2-6z" fill="currentColor" fill-opacity=".3"/>
+        <circle cx="100" cy="15" r="1.8" fill="currentColor"/>
+      </svg>
+      <h2>Dobrodošli u našu konobu.</h2>
+      <p>Vrata su otvorena, stolovi okrenuti moru, a mjesto za vas — uvijek spremno.</p>
+    </div>
+
+    <div class="footer-grid">
+      <div class="reveal">
+        <div class="fname">Konoba Porat<span>Vodice, Hrvatska</span></div>
+        <p>Obiteljska dalmatinska konoba uz more, s pogledom na otok Prvić. Od male konobe do restorana — s našeg mora, na vaš stol.</p>
+      </div>
+      <div class="reveal">
+        <h4>Posjetite nas</h4>
+        <p>Matice hrvatske 14<br>22211 Vodice, Hrvatska<br><br>
+        <a href="tel:+38522442290">+385 22 442 290</a></p>
+      </div>
+      <div class="reveal">
+        <h4>Radno vrijeme</h4>
+        <p>Sezonski otvoreno<br><em style="font-family:var(--font-display);font-style:italic;font-size:20px;color:#EBD3B4">01. lipnja — 01. listopada</em><br><br>
+        Rezervacije isključivo telefonom.<br>
+        <a href="tel:+38522442290" class="btn" style="margin-top:.8rem">Rezerviraj stol</a></p>
+      </div>
+    </div>
+
+    <div class="map-frame reveal">
+      <iframe title="Karta — Konoba Porat, Matice hrvatske 14, Vodice" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://www.google.com/maps?q=Matice%20hrvatske%2014,%2022211%20Vodice,%20Hrvatska&output=embed"></iframe>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="yr"></span> Konoba Porat · Vodice</span>
+      <span>Od barke do gradela.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== STICKY MOBILE BAR ===== -->
+<div class="sticky-bar">
+  <span class="sb-txt">Stol uz more?</span>
+  <a href="tel:+38522442290" class="btn">Rezerviraj</a>
+</div>
+
+<!-- ===== SCRIPTS ===== -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ---- Header scroll state ---- */
+const header = document.getElementById('header');
+const onScrollHeader = () => header.classList.toggle('scrolled', window.scrollY > 60);
+onScrollHeader();
+window.addEventListener('scroll', onScrollHeader, {passive:true});
+
+/* ---- Mobile menu ---- */
+const burger = document.getElementById('burger');
+const menu = document.getElementById('menu');
+function closeMenu(){burger.classList.remove('open');menu.classList.remove('open');burger.setAttribute('aria-expanded','false');document.body.style.overflow='';}
+burger.addEventListener('click',()=>{
+  const open = !menu.classList.contains('open');
+  burger.classList.toggle('open',open);menu.classList.toggle('open',open);
+  burger.setAttribute('aria-expanded',String(open));
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeMenu));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu();});
+
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if(!reduce && window.gsap){
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* ---- Lenis smooth scroll synced to gsap.ticker ---- */
+  let lenis;
+  if(window.Lenis){
+    lenis = new Lenis({duration:1.1, easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)), smoothWheel:true});
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t=>lenis.raf(t*1000));
+    gsap.ticker.lagSmoothing(0);
+    /* eased anchor scroll */
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',e=>{
+        const id=a.getAttribute('href');
+        if(id.length>1){const t=document.querySelector(id);if(t){e.preventDefault();lenis.scrollTo(t,{offset:-70,duration:1.4});}}
+      });
+    });
+  }
+
+  /* ---- Slow fade-in reveals (1.0s, heritage tempo) ---- */
+  gsap.utils.toArray('.reveal').forEach(el=>{
+    gsap.to(el,{
+      opacity:1, y:0, duration:1.0, ease:'power2.out',
+      scrollTrigger:{trigger:el, start:'top 86%'}
+    });
+  });
+
+  /* ---- Hero breathing + soft parallax ---- */
+  gsap.fromTo('.hero-img img',{scale:1.06},{scale:1,duration:2.4,ease:'power2.out'});
+  gsap.to('.hero-img img',{yPercent:14,ease:'none',
+    scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
+
+  /* ---- Signature space soft parallax ---- */
+  gsap.to('.signature-bg img',{yPercent:12,ease:'none',
+    scrollTrigger:{trigger:'.signature',start:'top bottom',end:'bottom top',scrub:1.2}});
+
+} else {
+  document.querySelectorAll('.reveal').forEach(el=>{el.style.opacity=1;el.style.transform='none';});
+}
+</script>
+</body>
+</html>
